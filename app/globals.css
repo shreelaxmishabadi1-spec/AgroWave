@@ -1,0 +1,963 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50:  #ECFDF5;
+  --brand-100: #D1FAE5;
+  --brand-200: #A7F3D0;
+  --brand-400: #34D399;
+  --brand-500: #10B981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --gold:   #F59E0B;
+  --sky:    #3B82F6;
+  --rose:   #F43F5E;
+  --slate-50:  #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F0FDF8;
+  color: var(--slate-800);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F0FDF8; }
+::-webkit-scrollbar-thumb { background: var(--brand-300); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-500); }
+
+/* ===================================================================
+   PANEL SCROLLBARS — clearly visible, thicker, rounded, branded.
+   Use on any inner-panel scroll container (left plot lists, side
+   panels, etc.) so users can actually see there's more content below.
+=================================================================== */
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16,185,129,0.55) rgba(16,185,129,0.08);
+}
+.panel-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.panel-scroll::-webkit-scrollbar-track { background: rgba(16,185,129,0.07); border-radius: 10px; }
+.panel-scroll::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.55); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+.panel-scroll::-webkit-scrollbar-thumb:hover { background: rgba(16,185,129,0.85); background-clip: content-box; }
+
+/* Dark-themed variant — for panels on dark backgrounds (Land Intelligence View, dark cards) */
+.panel-scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52,211,153,0.55) rgba(255,255,255,0.06);
+}
+.panel-scroll-dark::-webkit-scrollbar { width: 9px; height: 9px; }
+.panel-scroll-dark::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+.panel-scroll-dark::-webkit-scrollbar-thumb { background: rgba(52,211,153,0.55); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+.panel-scroll-dark::-webkit-scrollbar-thumb:hover { background: rgba(52,211,153,0.85); background-clip: content-box; }
+
+/* === CARDS === */
+.card {
+  background: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow: 0 8px 32px rgba(16,185,129,0.12);
+  border-color: var(--brand-200);
+  transform: translateY(-2px);
+}
+
+/* === INPUTS === */
+input, select, textarea {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  color: var(--slate-800);
+  font-family: 'DM Sans', system-ui;
+  font-size: 14px;
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand-500);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+}
+input::placeholder, textarea::placeholder { color: var(--slate-400); }
+select option { background: #fff; color: var(--slate-800); }
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px;
+  border-radius: 10px; border: none; cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: white; padding: 10px 22px;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(16,185,129,0.4); }
+.btn-outline {
+  background: white; color: var(--brand-700);
+  border: 1.5px solid var(--brand-200); padding: 10px 22px;
+}
+.btn-outline:hover { background: var(--brand-50); border-color: var(--brand-400); }
+.btn-ghost { background: transparent; color: var(--slate-500); padding: 10px 22px; }
+.btn-ghost:hover { background: var(--slate-100); color: var(--slate-700); }
+
+/* === BADGE === */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 999px; letter-spacing: 0.03em;
+}
+.badge-green  { background: var(--brand-100); color: var(--brand-700); }
+.badge-amber  { background: #FEF3C7; color: #92400E; }
+.badge-red    { background: #FEE2E2; color: #991B1B; }
+.badge-blue   { background: #DBEAFE; color: #1E40AF; }
+.badge-slate  { background: var(--slate-100); color: var(--slate-600); }
+
+/* ===================================================
+   FILTER PILLS — HIGHLY VISIBLE ACTIVE STATE
+   These are used in Inventory, Market, Field Monitor
+   =================================================== */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px solid #CBD5E1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  white-space: nowrap;
+}
+.filter-pill:hover {
+  border-color: #6EE7B7;
+  background: #F0FDF4;
+  color: #047857;
+  box-shadow: 0 2px 8px rgba(16,185,129,0.15);
+}
+.filter-pill.active,
+.filter-pill[data-active="true"] {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.45) !important;
+  transform: translateY(-1px);
+}
+
+/* === TAB BUTTONS — ALWAYS VISIBLE ACTIVE STATE === */
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: #F1F5F9; color: #334155; border-color: #E2E8F0; }
+.tab-btn.active {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.40) !important;
+}
+
+/* === MARKET / CROP TAB BUTTONS === */
+.market-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px solid #CBD5E1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.market-tab:hover { border-color: #6EE7B7; background: #F0FDF4; color: #047857; }
+.market-tab.active {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.40) !important;
+}
+
+/* === STATUS DOT === */
+.dot-live { width:8px; height:8px; border-radius:50%; background:var(--brand-500); display:inline-block; animation: ripple-dot 2s ease-out infinite; }
+@keyframes ripple-dot {
+  0%  { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+/* === PROGRESS BAR === */
+.progress { height: 6px; background: var(--brand-100); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+
+/* === MODAL OVERLAY — CENTERED CARD === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(15,23,42,0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInOverlay 0.2s ease;
+}
+@keyframes fadeInOverlay { from { opacity:0; } to { opacity:1; } }
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  position: relative;
+  animation: slideUpModal 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUpModal { from { transform: translateY(24px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 520px) { .modal-grid { grid-template-columns: 1fr; } }
+
+/* === NOTIFICATION TOAST === */
+.toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.toast {
+  background: white; border-radius: 14px; padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-left: 4px solid;
+  display: flex; gap: 12px; align-items: flex-start;
+  animation: slideIn 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideIn { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.toast-success { border-color: #10B981; }
+.toast-warn    { border-color: #F59E0B; }
+.toast-error   { border-color: #F43F5E; }
+.toast-info    { border-color: #3B82F6; }
+
+/* === HERO BG PATTERN === */
+.hero-pattern {
+  background-color: #F0FDF8;
+  background-image:
+    radial-gradient(ellipse at 15% 50%, rgba(16,185,129,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(59,130,246,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 90%, rgba(245,158,11,0.06) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310B981' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* === SECTION SYSTEM === */
+.section { padding: 96px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* Clear section separation */
+.section-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #E2E8F0 30%, #E2E8F0 70%, transparent 100%);
+  margin: 0;
+}
+
+/* Section background variants — NO more plain white for all */
+.section-white    { background: #ffffff; }
+.section-green    { background: linear-gradient(160deg, #F0FDF4 0%, #ECFDF5 100%); }
+.section-blue     { background: linear-gradient(160deg, #EFF6FF 0%, #F0F9FF 100%); }
+.section-amber    { background: linear-gradient(160deg, #FFFBEB 0%, #FEF9C3 50%, #F0FDF4 100%); }
+.section-mixed    { background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%); }
+.section-subtle   { background: linear-gradient(160deg, #F8FAFC 0%, #F0FDF4 100%); }
+.section-dark     { background: linear-gradient(160deg, #0F172A 0%, #1E293B 50%, #0F2027 100%); }
+.section-guide    { background: linear-gradient(135deg, #F0FDF4 0%, #EFF6FF 50%, #FFFBEB 100%); }
+
+/* === GUIDE SECTION STYLES === */
+.guide-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  background: transparent;
+  border: 2px solid #E2E8F0;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.guide-tab:hover { background: #F0FDF4; border-color: #A7F3D0; color: #047857; }
+.guide-tab.active {
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.35);
+}
+
+.guide-step {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+.guide-step:hover { border-color: #A7F3D0; background: #F0FDF4; }
+
+.guide-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* === HINT BANNER === */
+.hint-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.06));
+  border: 1.5px solid rgba(16,185,129,0.2);
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #047857;
+}
+.hint-banner strong { color: #065f46; }
+
+/* === PRINT STYLES === */
+/* (print rules consolidated near bottom of this file) */
+
+/* === HERO GRADIENT === */
+.grad-text {
+  background: linear-gradient(135deg, #059669, #10B981, #34D399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bg-brand-grad {
+  background: linear-gradient(135deg, #059669, #10B981);
+}
+.shadow-green { box-shadow: 0 4px 16px rgba(16,185,129,0.3); }
+.shadow-soft  { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+.shadow-card  { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.shadow-float { box-shadow: 0 16px 48px rgba(0,0,0,0.14); }
+
+/* === SECTION LABEL === */
+.section-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--brand-600);
+  background: var(--brand-50); border: 1.5px solid var(--brand-100);
+  padding: 4px 12px; border-radius: 999px;
+}
+
+/* === GRID BACKGROUND === */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(16,185,129,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,185,129,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* === ANIMATIONS === */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* === CHART TOOLTIP === */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #fff !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  font-family: 'DM Sans' !important;
+  font-size: 12px !important;
+}
+
+/* === DATA ROW === */
+.data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 13px;
+}
+.data-row:last-child { border-bottom: none; }
+.data-row .label { color: #64748B; font-weight: 500; }
+.data-row .value { font-weight: 700; color: #1E293B; }
+
+/* =====================================================
+   ENHANCED v4 — VISIBILITY & OVERFLOW FIXES
+   ===================================================== */
+
+/* Prevent ANY value overflow in cards */
+.card *,
+.card p,
+.card span,
+.card div {
+  max-width: 100%;
+}
+
+/* Force truncation on long values */
+.value-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* AUTO button clear states */
+.auto-btn-on {
+  background: linear-gradient(135deg, #059669, #10B981) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #059669 !important;
+  box-shadow: 0 2px 10px rgba(16,185,129,0.4) !important;
+  font-weight: 700 !important;
+}
+.auto-btn-off {
+  background: #F8FAFC !important;
+  color: #94A3B8 !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+
+/* Better price ticker scroll */
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  animation: tickerScroll 35s linear infinite;
+  width: max-content;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+/* Filter pill contrast fix */
+.filter-pill.active,
+.filter-pill[data-active="true"] {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.50) !important;
+  transform: translateY(-1px);
+  font-weight: 700 !important;
+}
+
+/* Inventory table text always readable */
+.inv-table td {
+  color: #1E293B;
+  font-size: 13px;
+}
+.inv-table th {
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Contact page form input — on dark bg */
+.contact-input {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1.5px solid rgba(255,255,255,0.15) !important;
+  color: #fff !important;
+}
+.contact-input::placeholder { color: rgba(255,255,255,0.4) !important; }
+.contact-input:focus {
+  background: rgba(255,255,255,0.12) !important;
+  border-color: rgba(16,185,129,0.6) !important;
+}
+
+/* Market tab active bar */
+.market-tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #F1F5F9;
+  border-radius: 12px;
+}
+.market-tab-bar .tab-item {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.market-tab-bar .tab-item.active {
+  background: linear-gradient(135deg, #059669, #10B981) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.35) !important;
+}
+.market-tab-bar .tab-item:hover:not(.active) {
+  background: #E2E8F0;
+  color: #334155;
+}
+
+/* SVG Land map polish */
+.land-plot-polygon {
+  transition: filter 0.2s, opacity 0.2s;
+  cursor: pointer;
+}
+.land-plot-polygon:hover {
+  filter: brightness(1.2);
+}
+.land-plot-polygon.selected {
+  filter: drop-shadow(0 0 8px rgba(16,185,129,0.8));
+}
+
+/* NDVI color classes */
+.ndvi-excellent { fill: #16A34A; }
+.ndvi-good      { fill: #22C55E; }
+.ndvi-moderate  { fill: #84CC16; }
+.ndvi-stressed  { fill: #EAB308; }
+.ndvi-critical  { fill: #EF4444; }
+
+/* Nav active glow */
+.nav-item-active {
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5) !important;
+  color: #059669 !important;
+  box-shadow: 0 0 0 2px rgba(16,185,129,0.18) !important;
+  font-weight: 700 !important;
+}
+
+/* Section spacing improvement */
+.section + .section-divider + .section {
+  padding-top: 100px;
+}
+
+/* Stats card text — always readable */
+.stat-val {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Better hint banner */
+.hint-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.06));
+  border: 1.5px solid rgba(16,185,129,0.25);
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #047857;
+  line-height: 1.6;
+}
+.hint-banner strong { color: #065f46; font-weight: 700; }
+
+/* Weather page improvements */
+.weather-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+/* Calendar improvements */
+.calendar-task-card {
+  border-left: 3px solid;
+  padding: 12px 14px;
+  border-radius: 0 12px 12px 0;
+  background: white;
+  transition: all 0.18s;
+}
+.calendar-task-card:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Responsive nav overflow */
+@media (max-width: 1100px) {
+  .nav-links-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links-wrap::-webkit-scrollbar { display: none; }
+}
+
+/* Prevent long field names from breaking layout */
+.field-name-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
+/* Better modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(15,23,42,0.70);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInOverlay 0.2s ease;
+}
+
+/* Improved comparison table */
+.compare-table tr:hover {
+  background: rgba(16,185,129,0.03);
+}
+
+/* Notification badge pulse */
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.notif-badge-pulse {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+/* Footer link hover */
+.footer-link:hover {
+  color: #10B981 !important;
+  text-decoration: underline;
+}
+
+/* Print page cleanup */
+/* (print rules consolidated near bottom of this file) */
+
+/* ── TICKER ANIMATION (used by PriceTicker.tsx) ── */
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+/* label-xs for form labels */
+.label-xs {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+/* Comparison table */
+.compare-row:nth-child(odd) td { background: #F8FAFC; }
+.compare-row:hover td { background: rgba(16,185,129,0.04); }
+.compare-row td {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: #1E293B;
+  border-bottom: 1px solid #F1F5F9;
+  transition: background 0.15s;
+}
+
+/* ── CALENDAR DATE HIGHLIGHTING FIX ── */
+.calendar-day-today {
+  background: linear-gradient(135deg, #059669, #10B981) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.45) !important;
+}
+.calendar-day-selected {
+  background: linear-gradient(135deg, #0F766E, #0D9488) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.4) !important;
+}
+.calendar-day-has-event {
+  position: relative;
+}
+.calendar-day-has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10B981;
+}
+/* Better event dot visibility */
+.event-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   AgroWave v7 — Enhanced global styles
+═══════════════════════════════════════════════════════ */
+
+/* Live dot animation */
+.dot-live {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  display: inline-block;
+  animation: livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+  50%      { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+}
+
+/* Calendar today fix — dark bg on white calendar */
+.cal-today-dark {
+  background: linear-gradient(135deg,#065F46,#047857) !important;
+  border-color: #10B981 !important;
+  box-shadow: 0 0 0 2.5px rgba(16,185,129,0.55), 0 4px 14px rgba(16,185,129,0.3) !important;
+  color: #A7F3D0 !important;
+}
+
+/* Card value — never overflow */
+.card-val {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* ─── Land view carousel scrollbar hide ─── */
+.lv-carousel::-webkit-scrollbar { display: none; }
+.lv-carousel { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Metric card value text ─── */
+.metric-val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ─── Improved range input styling ─── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #10B981;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(16,185,129,0.4);
+  border: 2px solid #fff;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #10B981;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+/* ─── Footer spacing fix ─── */
+.footer-col { min-width: 0; }
+.footer-col a { transition: color 0.15s; }
+
+/* ─── No overflow anywhere ─── */
+.truncate-val {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Land view polygon glows ─── */
+.poly-excellent { filter: drop-shadow(0 0 8px #16A34A); }
+.poly-good      { filter: drop-shadow(0 0 6px #22C55E); }
+.poly-stressed  { filter: drop-shadow(0 0 6px #EAB308); }
+.poly-critical  { filter: drop-shadow(0 0 8px #EF4444); }
+
+/* Contact step review highlight */
+@keyframes reviewFlash {
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); border-color: #10B981; background: rgba(16,185,129,0.08); }
+  50%  { box-shadow: 0 0 0 4px rgba(16,185,129,0.2); border-color: #10B981; background: rgba(16,185,129,0.14); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+.review-flash { animation: reviewFlash 0.7s ease-in-out; }
+
+/* Hint banner global style */
+.hint-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(16,185,129,0.08);
+  border: 1.5px solid rgba(16,185,129,0.25);
+  color: #059669;
+  font-size: 0.8125rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Global spacing & border refinements ─── */
+/* Reduce border clutter globally - more breathing room */
+.card { border-width: 1px; }
+nav .flex { gap: 0.25rem; }
+
+/* Value truncation - fix long decimal overflow everywhere */
+.val-truncate {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Section borders refinement - add breathing space */
+.section-divider { margin: 0; height: 1px; background: linear-gradient(to right, transparent, #E2E8F0 20%, #E2E8F0 80%, transparent); }
+
+/* Calendar dot enhancement */
+.cal-dot-irrigation { background: #38BDF8; box-shadow: 0 0 4px rgba(56,189,248,0.7); }
+.cal-dot-fertilizer { background: #F59E0B; box-shadow: 0 0 4px rgba(245,158,11,0.7); }
+.cal-dot-pesticide  { background: #F43F5E; box-shadow: 0 0 4px rgba(244,63,94,0.7); }
+.cal-dot-harvest    { background: #10B981; box-shadow: 0 0 4px rgba(16,185,129,0.7); }
+.cal-dot-planting   { background: #8B5CF6; box-shadow: 0 0 4px rgba(139,92,246,0.7); }
+.cal-dot-other      { background: #94A3B8; }
+.cal-day-today { 
+  background: #065F46 !important; 
+  color: white !important;
+  box-shadow: 0 0 0 2px #10B981, 0 0 0 4px rgba(16,185,129,0.3) !important;
+  font-weight: 800 !important;
+}
+
+/* Pesticide toggle in land page */
+.pesticide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(244,63,94,0.08);
+  border: 1.5px solid rgba(244,63,94,0.25);
+  transition: all 0.2s;
+}
+.pesticide-toggle.active {
+  background: rgba(244,63,94,0.15);
+  border-color: rgba(244,63,94,0.5);
+  box-shadow: 0 0 0 2px rgba(244,63,94,0.2);
+}
+
+/* Remove link decoration from print output */
+/* === PRINT STYLES (consolidated) ===
+   Note: the date/URL header & footer seen on printed pages are added by
+   the browser's print dialog ("Headers and footers" option) and cannot
+   be removed via CSS — users can untick that option in the print dialog.
+   The rules below clean up everything within our control: hiding nav/
+   chrome, flattening dark UI to a print-friendly light theme, and
+   avoiding awkward page breaks. */
+@media print {
+  .no-print { display: none !important; }
+  nav, header, footer { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  .section { padding: 24px 0 !important; }
+  .print-section { break-inside: avoid; }
+  a::after, a[href]::after { content: none !important; display: none !important; }
+  @page { margin: 1.5cm; size: A4; }
+}
+
+/* Navigation gap fix */
+.nav-links-wrap { gap: 6px; }
+
+/* ===================================================================
+   GLOBAL BREATHING ROOM — reduce "boxed-in" / congested feel
+   Adds visible spacing between cards, grids and bordered blocks,
+   especially on smaller / mobile viewports where tight gaps make
+   bordered panels look like they're touching each other.
+=================================================================== */
+.gap-1  { gap: 0.4rem !important; }
+.gap-1\.5 { gap: 0.5rem !important; }
+.gap-2  { gap: 0.625rem !important; }
+.gap-3  { gap: 0.875rem !important; }
+
+@media (max-width: 768px) {
+  .gap-2  { gap: 0.75rem !important; }
+  .gap-3  { gap: 1rem !important; }
+  .gap-4  { gap: 1.125rem !important; }
+  .container { padding: 0 18px; }
+  .section { padding: 64px 0; }
+}
+
+/* Give bordered blocks a touch more separation from their neighbours */
+.rounded-xl, .rounded-2xl { background-clip: padding-box; }
