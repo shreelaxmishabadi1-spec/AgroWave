@@ -658,6 +658,443 @@ Device| Desktop or laptop| Modern desktop or laptop
 A smartphone with a modern web browser can also be used to access the deployed application.
 
 6.2 Optional Hardware for Future IoT Integration
+
+The following hardware can be introduced to extend AgroWave into a physical smart agriculture monitoring system.
+
+These are proposed hardware integrations, not hardware currently required or verified as connected to the application.
+
+Hardware| Purpose
+ESP32| Microcontroller for sensor data acquisition
+Arduino Uno| Alternative microcontroller for prototyping
+Capacitive Soil Moisture Sensor| Measures soil moisture
+DHT22| Measures temperature and humidity
+Soil pH Sensor| Measures soil pH
+NPK Sensor| Measures soilcultural context.
+
+Displayed information
+
+- Maximum temperature.
+- Minimum temperature.
+- Rain probability.
+- Wind speed.
+- Humidity.
+- Daily weather conditions.
+- Seven-day forecast.
+
+Agricultural advisory categories
+
+- Irrigation planning.
+- Rainfall-related decisions.
+- Fertilizer timing.
+- Pesticide application timing.
+
+Current implementation: Forecast information is based on configured application data. A live external weather API integration is a future enhancement.
+
+3.7 Market Intelligence
+
+The Market Intelligence module provides agricultural pricing information and profitability-related calculations.
+
+Features
+
+- Crop price display.
+- MSP reference information.
+- Mandi-related information.
+- Price trend visualization.
+- Price ticker.
+- Profit and loss estimation.
+
+Supported Crops
+
+Crop| Category
+Wheat| Cereal
+Rice| Cereal
+Maize| Cereal
+Soybean| Oilseed
+Cotton| Cash crop
+Onion| Vegetable
+Tomato| Vegetable
+Potato| Vegetable
+
+Profitability Calculation
+
+Total Revenue
+
+Total Revenue = Selling Price × Total Quantity Sold
+
+Net Profit
+
+Net Profit = Total Revenue - Total Expenses
+
+Profit Margin
+
+Profit Margin (%) = (Net Profit / Total Revenue) × 100
+
+These calculations provide estimates based on user-entered or configured values, not guaranteed agricultural returns.
+
+Current implementation: Market prices are generated using configured crop reference values and randomized variations. They are not verified real-time government mandi prices.
+
+3.8 Inventory Management
+
+The Inventory Management module helps organize agricultural supplies.
+
+Inventory categories
+
+- Seeds
+- Fertilizers
+- Pesticides
+- Tools
+- Fuel
+
+Functionalities
+
+- Add inventory items.
+- Update stock quantities.
+- Increase stock.
+- Decrease stock.
+- Delete inventory items.
+- Configure minimum stock levels.
+- Identify low-stock items.
+- Filter by category.
+- Generate printable inventory reports.
+
+Low-stock identification
+
+Current Quantity < Minimum Stock Quantity
+
+This helps users identify supplies that may require replenishment.
+
+3.9 Farm Activity Calendar
+
+The calendar provides an organized interface for scheduling agricultural operations.
+
+Supported activity categories
+
+- Irrigation
+- Fertilizer application
+- Pesticide spraying
+- Planting
+- Harvesting
+- Other activities
+
+Functionalities
+
+- Create agricultural events.
+- Assign activities to plots.
+- Select activity dates.
+- Add descriptions and notes.
+- Mark tasks as completed.
+- Delete scheduled activities.
+
+3.10 Notification Management
+
+The notification module centralizes application alerts.
+
+Notification types
+
+- Information
+- Warning
+- Error
+- Success
+
+Functionalities
+
+- Display notifications.
+- Track unread notifications.
+- Mark individual notifications as read.
+- Mark all notifications as read.
+- Clear notifications.
+- Display notification timestamps.
+
+3.11 Contact System
+
+AgroWave includes a contact form connected to a Next.js API route.
+
+Features
+
+- Collect user name.
+- Collect email address.
+- Collect optional phone number.
+- Collect subject and message.
+- Validate required fields.
+- Optionally send email through Resend.
+
+The contact functionality supports communication between users and the platform team.
+
+---
+
+4. 🏗️ System Architecture
+
+AgroWave follows a modular application architecture.
+
+The system is organized into five primary layers:
+
+1. Presentation Layer
+2. Application Layer
+3. State Management Layer
+4. Data Layer
+5. Service Layer
+
+4.1 High-Level Architecture
+
+flowchart TB
+    USER["Farmer / User"]
+    BROWSER["Web Browser"]
+
+    subgraph PRESENTATION["Presentation Layer"]
+        NEXT["Next.js Application"]
+        REACT["React Components"]
+        UI["User Interface"]
+    end
+
+    subgraph APPLICATION["Application Layer"]
+        DASH["Dashboard"]
+        FIELD["Field Monitoring"]
+        LAND["Land Management"]
+        WEATHER["Weather Intelligence"]
+        MARKET["Market Intelligence"]
+        INVENTORY["Inventory Management"]
+        CALENDAR["Farm Calendar"]
+        NOTIFY["Notification Center"]
+    end
+
+    subgraph STATE["State Management Layer"]
+        ZUSTAND["Zustand Store"]
+        PERSIST["Persist Middleware"]
+    end
+
+    subgraph DATA["Data Layer"]
+        DEFAULT["Predefined Data"]
+        SIMULATED["Simulated Values"]
+        LOCAL["Browser Local Storage"]
+    end
+
+    subgraph SERVICE["Service Layer"]
+        API["Next.js API Routes"]
+        RESEND["Resend Email API"]
+    end
+
+    USER --> BROWSER
+    BROWSER --> NEXT
+    NEXT --> REACT
+    REACT --> UI
+
+    UI --> DASH
+    UI --> FIELD
+    UI --> LAND
+    UI --> WEATHER
+    UI --> MARKET
+    UI --> INVENTORY
+    UI --> CALENDAR
+    UI --> NOTIFY
+
+    FIELD --> ZUSTAND
+    INVENTORY --> ZUSTAND
+    CALENDAR --> ZUSTAND
+    NOTIFY --> ZUSTAND
+
+    ZUSTAND --> PERSIST
+    PERSIST --> LOCAL
+
+    FIELD --> DEFAULT
+    WEATHER --> DEFAULT
+    MARKET --> SIMULATED
+
+    UI --> API
+    API --> RESEND
+
+4.2 Layer Description
+
+Layer| Responsibility
+Presentation| User interface, navigation, forms, charts and components
+Application| Agricultural modules and business logic
+State Management| Centralized application state
+Data| Predefined data, simulated values and persisted state
+Service| API request processing and optional email integration
+
+4.3 Application Workflow
+
+flowchart TD
+    A([Start])
+    B["Open AgroWave"]
+    C["Load Next.js Application"]
+    D["Initialize React Components"]
+    E["Initialize Agricultural Data"]
+    F["Initialize Zustand Store"]
+    G["Render Dashboard"]
+    H{"Select Module"}
+
+    I["Field Monitoring"]
+    J["Weather"]
+    K["Market"]
+    L["Inventory"]
+    M["Calendar"]
+    N["Land Management"]
+    O["Notifications"]
+
+    P["Perform Operation"]
+    Q["Update State"]
+    R["Persist Supported Changes"]
+    S["Refresh Interface"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+
+    H --> I
+    H --> J
+    H --> K
+    H --> L
+    H --> M
+    H --> N
+    H --> O
+
+    I --> P
+    J --> P
+    K --> P
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+
+    P --> Q --> R --> S --> G
+
+4.4 Field Monitoring Workflow
+
+flowchart TD
+    A([Start]) --> B["Open Field Monitor"]
+    B --> C["Load Plot Information"]
+    C --> D["Select Agricultural Plot"]
+    D --> E["Display Soil and Crop Parameters"]
+    E --> F{"User Operation"}
+
+    F --> G["Update Field Data"]
+    F --> H["Irrigate Plot"]
+    F --> I["Toggle Auto-Irrigation"]
+    F --> J["Add or Delete Plot"]
+
+    G --> K["Update Zustand Store"]
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Persist Supported Changes"]
+    L --> M["Refresh Interface"]
+    M --> N([End])
+
+4.5 Inventory Management Workflow
+
+flowchart TD
+    A([Start]) --> B["Open Inventory"]
+    B --> C["Load Inventory Data"]
+    C --> D["Select Inventory Operation"]
+
+    D --> E["Add Item"]
+    D --> F["Adjust Quantity"]
+    D --> G["Delete Item"]
+
+    E --> H["Update Inventory State"]
+    F --> H
+    G --> H
+
+    H --> I["Compare Quantity with Minimum Stock"]
+    I --> J{"Below Minimum?"}
+
+    J -->|Yes| K["Display Low Stock Status"]
+    J -->|No| L["Display Normal Stock Status"]
+
+    K --> M["Persist Changes"]
+    L --> M
+    M --> N([End])
+
+4.6 Contact API Workflow
+
+flowchart TD
+    A([Start]) --> B["User Submits Contact Form"]
+    B --> C["POST /api/contact"]
+    C --> D["Validate Request"]
+
+    D --> E{"Valid Input?"}
+
+    E -->|No| F["Return Validation Error"]
+    E -->|Yes| G["Check Email Configuration"]
+
+    G --> H{"Resend Configured?"}
+
+    H -->|No| I["Acknowledge Locally"]
+    H -->|Yes| J["Send Email Through Resend"]
+
+    J --> K{"Email Accepted?"}
+
+    K -->|Yes| L["Return Success"]
+    K -->|No| M["Return Delivery Error"]
+
+    F --> N([End])
+    I --> N
+    L --> N
+    M --> N
+
+---
+
+5. 💻 Technology Stack
+
+AgroWave uses a modern JavaScript and TypeScript ecosystem.
+
+5.1 Frontend Technologies
+
+Technology| Purpose
+React 18| Component-based user interface
+Next.js 14| React framework and application routing
+TypeScript 5| Static typing and maintainable code
+Tailwind CSS 3.4| Utility-first styling
+Framer Motion| Animations and transitions
+Lucide React| Interface icons
+Recharts| Charts and data visualization
+
+5.2 Backend Technologies
+
+Technology| Purpose
+Next.js API Routes| Server-side request handling
+Node.js| JavaScript runtime
+Resend| Optional transactional email delivery
+
+5.3 State Management and Utilities
+
+Technology| Purpose
+Zustand| Global application state
+Zustand Persist| Browser state persistence
+date-fns| Date formatting and manipulation
+clsx| Conditional CSS class management
+tailwind-merge| Tailwind class conflict resolution
+
+5.4 Development and Deployment Tools
+
+Tool| Purpose
+Visual Studio Code| Code editor
+Git| Version control
+GitHub| Source code hosting
+npm| Dependency management
+Vercel| Application hosting and deployment
+Browser Developer Tools| Debugging and inspection
+
+---
+
+6. 🔌 Hardware Requirements
+
+6.1 Hardware Requirements for the Current Web Application
+
+The current AgroWave application is a browser-based software project.
+
+It does not require dedicated agricultural hardware to run.
+
+Component| Minimum Requirement| Recommended
+Processor| Dual-core processor| Intel Core i3 / AMD equivalent or better
+RAM| 4 GB| 8 GB or more
+Storage| 1 GB available space| 5 GB available space
+Display| 1366 × 768| Full HD display
+Internet| Basic internet connection| Stable broadband
+Device| Desktop or laptop| Modern desktop or laptop
+
+A smartphone with a modern web browser can also be used to access the deployed application.
+
+6.2 Optional Hardware for Future IoT Integration
 The following hardware can be introduced to extend AgroWave into a physical smart agriculture monitoring system.
 These are proposed hardware integrations, not hardware currently required or verified as connected to the application.
 Hardware	Purpose
